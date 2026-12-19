@@ -186,7 +186,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
         return Response(response_data)
     
     @action(detail=True, methods=["post"])
-    def start_scan(self, request, pk=None):
+    def start_scan(self, request, pk=None, uuid=None, **kwargs):
         """Start a new scan for this project using the same logic as /scans endpoint"""
         try:
             project = self.get_object()
@@ -313,7 +313,7 @@ class ProjectViewSet(viewsets.ModelViewSet):
             )
     
     @action(detail=True, methods=["get"])
-    def scan_status(self, request, pk=None):
+    def scan_status(self, request, pk=None, uuid=None, **kwargs):
         """Get the status of the latest scan for this project"""
         try:
             project = self.get_object()

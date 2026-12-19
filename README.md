@@ -2,13 +2,15 @@
 
 A comprehensive web application security scanner built with Django REST Framework and Next.js. This platform provides passive and active security scanning capabilities with support for multiple security tools and integrations.
 
+> **Responsible Use:** Only scan web applications and infrastructure you own or have explicit written authorization to test.
+
 ## 🚀 Quick Start
 
 This guide will help you set up and run the project on your local machine.
 
 ### Prerequisites
 
-- **Python 3.8+**
+- **Python 3.10+** (required by Django 5.2)
 - **Node.js 18+** and npm
 - **Git**
 
@@ -17,7 +19,7 @@ This guide will help you set up and run the project on your local machine.
 #### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/hannan112/Web_App_Scanner.git
 cd Web_App_Scanner
 ```
 
@@ -89,7 +91,7 @@ docker compose up -d
 ./setup-discovery-tools.sh
 ```
 
-For more details about the hybrid scanning strategy, refer to the [docker-containers README](file:///home/hannan/Projects/Web_App_Scanner/docker-containers/README.md).
+For more details about the hybrid scanning strategy, refer to the [docker-containers README](docker-containers/README.md).
 
 ### 🔧 Environment Configuration
 
@@ -103,7 +105,7 @@ Copy `backend/.env.example` to `backend/.env` and configure the following variab
 
 #### Frontend Environment
 
-The frontend uses environment variables from `frontend/.env.local` (if needed). Check the frontend README for specific requirements.
+The frontend uses environment variables from `frontend/.env.local` (if needed). See `frontend/src/lib/api/config.ts` for defaults.
 
 ### 🗄️ Database
 
@@ -120,16 +122,18 @@ python manage.py migrate
 Web_App_Scanner/
 ├── backend/              # Django backend application
 │   ├── authentication/   # User authentication
-│   ├── projects/        # Project management
-│   ├── scanning/        # Core scanning functionality
-│   ├── manage.py        # Django management script
-│   └── requirements.txt # Python dependencies
-├── frontend/            # Next.js frontend application
-│   ├── src/            # Source code
-│   ├── public/         # Static assets
-│   └── package.json    # Node dependencies
-├── docker-containers/   # Docker configuration
-└── README.md           # This file
+│   ├── projects/         # Project management
+│   ├── scanning/         # Core scanning functionality
+│   ├── manage.py         # Django management script
+│   └── requirements.txt  # Python dependencies
+├── frontend/             # Next.js frontend application
+│   ├── src/              # Source code
+│   ├── public/           # Static assets
+│   └── package.json      # Node dependencies
+├── docker-containers/    # OWASP ZAP & discovery tool Docker setup
+├── deployment/           # Production Dockerfile and Compose config
+├── ML/                   # False-positive reduction model & notebooks
+└── README.md             # This file
 ```
 
 ### 🔐 Default Credentials

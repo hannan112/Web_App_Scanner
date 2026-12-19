@@ -45,7 +45,7 @@ backend/
 
 ### Prerequisites
 
-- Python 3.8+
+- Python 3.10+ (required by Django 5.2)
 - pip
 - Virtual environment (recommended)
 
@@ -53,8 +53,8 @@ backend/
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd backend
+   git clone https://github.com/hannan112/Web_App_Scanner.git
+   cd Web_App_Scanner/backend
    ```
 
 2. **Create and activate virtual environment**
@@ -91,7 +91,7 @@ backend/
 
 ### Environment Variables
 
-Create a `.env` file in the root directory with the following variables:
+Create a `.env` file in the `backend/` directory with the following variables:
 
 ```env
 # Django Settings
@@ -115,7 +115,7 @@ GOOGLE_CLIENT_SECRET=your-google-client-secret
 ### OWASP ZAP
 ```bash
 # Using Docker (recommended)
-docker run -p 8080:8080 -p 8090:8090 -i owasp/zap2docker-stable zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true -config api.key=your-api-key
+docker run -p 8080:8080 -p 8090:8090 -i ghcr.io/zaproxy/zaproxy:stable zap.sh -daemon -host 0.0.0.0 -port 8080 -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true -config api.key=your-api-key
 ```
 
 ### SSLyze
@@ -127,7 +127,7 @@ pip install sslyze>=5.1.0
 ```bash
 # Download from https://github.com/projectdiscovery/nuclei/releases
 # Or use go install
-go install -v github.com/projectdiscovery/nuclei/v2/cmd/nuclei@latest
+go install -v github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest
 ```
 
 ### Wappalyzer

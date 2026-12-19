@@ -884,7 +884,7 @@ class ScanViewSet(viewsets.ModelViewSet):
             )
 
     @action(detail=True, methods=["get"])
-    def logs(self, request, pk=None):
+    def logs(self, request, pk=None, uuid=None, **kwargs):
         """Get logs for a scan"""
         try:
             scan = self.get_object()
@@ -899,7 +899,7 @@ class ScanViewSet(viewsets.ModelViewSet):
             )
 
     @action(detail=True, methods=["get"])
-    def vulnerabilities(self, request, pk=None):
+    def vulnerabilities(self, request, pk=None, uuid=None, **kwargs):
         """Get vulnerabilities discovered in a scan"""
         try:
             scan = self.get_object()
@@ -920,7 +920,7 @@ class ScanViewSet(viewsets.ModelViewSet):
             )
 
     @action(detail=True, methods=["get"])
-    def passive(self, request, pk=None):
+    def passive(self, request, pk=None, uuid=None, **kwargs):
         """Get passive reconnaissance results"""
         try:
             scan = self.get_object()
@@ -941,7 +941,7 @@ class ScanViewSet(viewsets.ModelViewSet):
             )
 
     @action(detail=True, methods=["get", "post"])
-    def report(self, request, pk=None, uuid=None):
+    def report(self, request, pk=None, uuid=None, **kwargs):
         """Generate a PDF report for the scan"""
         try:
             scan = self.get_object()
@@ -1369,7 +1369,7 @@ class ScanViewSet(viewsets.ModelViewSet):
             })
 
     @action(detail=True, methods=["get"])
-    def debug_optimizer(self, request, pk=None):
+    def debug_optimizer(self, request, pk=None, uuid=None, **kwargs):
         """Debug endpoint to test data optimizer"""
         try:
             # Test if we can import and instantiate the optimizer
@@ -1459,7 +1459,7 @@ class ScanViewSet(viewsets.ModelViewSet):
             )
 
     @action(detail=True, methods=["get"])
-    def data_summary(self, request, pk=None):
+    def data_summary(self, request, pk=None, uuid=None, **kwargs):
         """Get a summary of data sizes and optimization recommendations"""
         try:
             scan = self.get_object()
